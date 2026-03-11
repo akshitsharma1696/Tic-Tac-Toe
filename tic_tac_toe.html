@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0pc;
+            padding:2px;
+        }
+        h1{
+            color:yellow;
+            font-size:50px;
+            margin-top:40px;
+        }
+        body{
+            text-align: center;
+            background-color:purple;
+           justify-content: center;
+           justify-items: center;
+
+        }
+       .container{
+        background-color:rgb(18, 18, 19);
+        height:500px;
+        width:500px;
+        justify-content: center;
+        display:flex;
+       border:3px solid black;
+        align-items: center;
+        margin-top:50px;
+         
+       }
+       .game{
+        height:450px;
+        width:450px;
+        justify-content: center;
+        display:flex;
+       border:3px solid black;
+        align-items: center;
+        flex-wrap:wrap;
+
+       }
+        .box{
+            height:145px;
+            width: 150px;
+            display:flex;
+            border-color: black;
+            align-items:center;
+            justify-content: center;
+            font-size:100px;
+            color:white;
+            
+        } 
+        .btn{
+            display:flex;
+            
+        }
+        .reset{
+            background-color:black;
+            color:white;
+            margin-top:50px;
+            height:70px;
+            width:150px;
+            display:flex;
+            font-size: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-right:10px
+        } 
+        .newgame{
+                background-color:black;
+            color:white;
+            margin-top:50px;
+            margin-left:10px;
+            height:70px;
+            width:150px;
+            display:flex;
+            font-size: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        .winner{
+            color:greenyellow;
+            font-size: 40px;
+            display:none;
+        }
+        #msg {
+            color: #ffffc7;
+            font-size: 5vmin;
+        }
+        .msg-container {
+            height: 100vmin;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 4rem;
+        }
+        .hide {
+            display: none;
+            }
+        </style>
+</head>
+<body>
+    <h1><u>TIC TAC TOE</u></h1>
+    <div class="container">
+        <div class="game">
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        
+    </div></div>
+    <div class="btn">
+    <button  class="reset">RESET GAME</button>
+    <button  class="newgame">NEW GAME</button>
+</div>
+<div class="msg-cont">
+    <p id="msg">WINNER</p>
+</div>
+</body>
+<script>
+let boxes = document.querySelectorAll(".box");
+let resetBtn = document.querySelector(".reset");
+let newGameBtn = document.querySelector(".newgame");
+let msgContainer = document.querySelector(".msg-cont");
+let msg = document.querySelector("#msg");
+
+let turnO = true;
+
+const winPatterns = [
+[0,1,2],[0,3,6],[0,4,8],
+[1,4,7],[2,5,8],[2,4,6],
+[3,4,5],[6,7,8]
+];
+
+const resetGame = () => {
+    turnO = true;
+    enableBoxes();
+    msgContainer.classList.add("hide");
+};
+
+boxes.forEach((box) => {
+    box.addEventListener("click", () => {
+
+        if(turnO){
+            box.innerText = "O";
+            turnO = false;
+        } else {
+            box.innerText = "X";
+            turnO = true;
+        }
+
+        box.disabled = true;
+
+        checkWinner();
+    });
+});
+
+const disableBoxes = () => {
+    for(let box of boxes){
+        box.disabled = true;
+    }
+};
+
+const enableBoxes = () => {
+    for(let box of boxes){
+        box.disabled = false;
+        box.innerText = "";
+    }
+};
+
+const showWinner = (winner) => {
+    msg.innerText = `🎉 Congratulations! Winner is ${winner}`;
+    msgContainer.classList.remove("hide");
+    disableBoxes();
+};
+
+const checkWinner = () => {
+
+    for(let pattern of winPatterns){
+
+        let pos1 = boxes[pattern[0]].innerText;
+        let pos2 = boxes[pattern[1]].innerText;
+        let pos3 = boxes[pattern[2]].innerText;
+
+        if(pos1 != "" && pos2 != "" && pos3 != ""){
+
+            if(pos1 === pos2 && pos2 === pos3){
+                showWinner(pos1);
+            }
+        }
+    }
+};
+
+newGameBtn.addEventListener("click", resetGame);
+resetBtn.addEventListener("click", resetGame);
+</script>
+<!-- <script>
+    let boxes=document.querySelectorAll(".box");
+    let reset=document.querySelector(".reset");
+    let newgame=document.querySelector(".newgame");
+    let turnO=true;
+    const winpat=[
+        [0,1,2],[0,3,6],[0,4,8],
+        [1,4,7],[2,5,8],[2,4,6],
+        [3,4,5],[6,7,8]
+    ];
+    boxes.forEach((box) =>{
+        box.addEventListener("click" , () =>{
+            if(turnO){
+                box.innerText="O";
+                turnO=false;
+            }
+            else{
+                box.innerText="X";
+                turnO=true;
+            }
+            box.disabled=true;
+            let winner=checkwinner();
+        })
+    });
+    const checkwinner = () =>{
+        for(let pat of winpat){
+            let pos1=boxes[pat[0]].innerText;
+            let pos2=boxes[pat[1]].innerText;
+            let pos3=boxes[pat[2]].innerText;
+            if(pos1 !="" && pos2 !="" && pos3!=""){
+                if(pos1 === pos2 && pos2 === pos3 && pos3===pos1){
+                    showWinner(pos1);
+                    return true;
+                }
+            }
+        }
+    };
+    const showWinner = (winner)=>{
+        winner.innerText=`CONGURALATIONS, WINNER IS ${winner}`;
+        winner.classList.remove("hide");
+    };
+
+
+    </script> -->
+</html>
